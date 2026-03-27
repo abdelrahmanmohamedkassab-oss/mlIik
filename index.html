@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 ملك الكبده</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-color: #ff6f00;
+    --secondary-color: #ff9100;
+    --dark-bg: #121212;
+    --dark-card: rgba(30,30,30,0.85);
+}
+
+body {
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+    color: #fff;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+    overflow-x: hidden;
+    transition: background 0.5s, color 0.5s;
+}
+
+body.dark {
+    background: var(--dark-bg);
+    color: #fff;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    border-bottom: 2px solid gold;
+    position: relative;
+}
+
+h1 {
+    color: gold;
+    font-size: 36px;
+    margin: 5px 0;
+    text-shadow: 2px 2px 5px #00000088;
+}
+
+p { margin: 4px 0; font-size: 16px; }
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+}
+
+.menu { flex: 2; display: flex; flex-direction: column; gap: 40px; }
+
+.section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.section-title {
+    grid-column: 1/-1;
+    text-align: center;
+    font-size: 28px;
+    color: gold;
+    margin-bottom: 15px;
+    border-bottom: 2px solid gold;
+    padding-bottom: 5px;
+    text-shadow: 2px 2px 5px #00000088;
+}
+
+.card {
+    position: relative;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 5px black;
+    background: rgba(0,0,0,0.4);
+}
+
+body.dark .card { background: var(--dark-card); }
+
+.card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(255,215,0,0.7);
+}
+
+button {
+    background: linear-gradient(45deg,#ff3d00,#ff9100);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff0;
+}
+
+.cart {
+    flex: 1;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    min-height: 100vh;
+    border-radius: 20px;
+    margin: 15px;
+    position: sticky;
+    top: 20px;
+}
+
+body.dark .cart { background: var(--dark-card); }
+
+.cart h2 { text-align: center; margin-bottom: 15px; color: gold; }
+.cart-item {
+    margin: 10px 0;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+.cart-item button { padding: 2px 8px; font-size: 12px; border-radius: 5px; }
+
+.total { font-size: 18px; margin-top: 20px; font-weight: bold; text-align: center; }
+
+footer { text-align: center; padding: 15px; background: rgba(0,0,0,0.6); margin-top: 20px; }
+
+.dark-mode-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    padding: 5px 8px;
+    border-radius: 12px;
+    background: var(--secondary-color);
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 0 5px var(--secondary-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+@media(max-width:900px){
+    .container{ flex-direction: column; align-items: center; }
+    .cart{ width: 95%; margin-top: 20px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h1>👑 ملك الكبده</h1>
+    <p>أحلى كبده وسجق وحواوشي ومكرونة 🔥</p>
+    <p>مواعيد العمل: 11 ص - 4 ص يومياً</p>
+    <p>📍 بني سويف - ميدان المديرية - شارع محمد حميده بجوار بنك مصر</p>
+</header>
+
+<!-- زر الدارك مود -->
+<div class="dark-mode-toggle" onclick="toggleDark()">🌙</div>
+
+<div class="container">
+<div class="menu">
+    <div class="section">
+        <div class="section-title">🥪 الساندوتشات</div>
+        <div class="card"><h3>كبده فينو</h3><p>18 جنيه</p><button onclick="addItem('كبده فينو',18)">أضف للسلة</button></div>
+        <div class="card"><h3>كبدة بلدي</h3><p>18 جنيه</p><button onclick="addItem('كبدة بلدي',18)">أضف للسلة</button></div>
+        <div class="card"><h3>سجق (بلدي - فينو)</h3><p>20 جنيه</p><button onclick="addItem('سجق',20)">أضف للسلة</button></div>
+        <div class="card"><h3>حواوشي</h3><p>22 جنيه</p><button onclick="addItem('حواوشي',22)">أضف للسلة</button></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🍝 المكرونة</div>
+        <div class="card"><h3>مكرونة صلصة</h3><p>20 جنيه</p><button onclick="addItem('مكرونة صلصة',20)">أضف للسلة</button></div>
+        <div class="card"><h3>مكرونة كبدة</h3><p>45 جنيه</p><button onclick="addItem('مكرونة كبدة',45)">أضف للسلة</button></div>
+        <div class="card"><h3>مكرونة سجق</h3><p>45 جنيه</p><button onclick="addItem('مكرونة سجق',45)">أضف للسلة</button></div>
+        <div class="card"><h3>مكرونة مكس</h3><p>55 جنيه</p><button onclick="addItem('مكرونة مكس',55)">أضف للسلة</button></div>
+    </div>
+</div>
+
+<div class="cart">
+<h2>🛒 طلبك</h2>
+<div id="cartItems"></div>
+<div class="total" id="total">الإجمالي: 0 جنيه</div>
+<br>
+<button onclick="sendOrder()">تأكيد الطلب</button>
+</div>
+</div>
+
+<footer>
+<p>📞 دليفري: 01270722057 - 01152931680</p>
+<p>📞 شكاوي: 01202012079</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addItem(name, price) {
+    let item = cart.find(i=>i.name===name);
+    if(item){ item.qty++; } else { cart.push({name,price,qty:1}); }
+    renderCart();
+}
+
+function removeItem(name){
+    let item = cart.find(i=>i.name===name);
+    if(item){
+        item.qty--;
+        if(item.qty===0) cart = cart.filter(i=>i.name!==name);
+        renderCart();
+    }
+}
+
+function renderCart(){
+    let html="";
+    let total=0;
+    cart.forEach(item=>{
+        total += item.price*item.qty;
+        html+=`<div class="cart-item">${item.name} × ${item.qty} <button onclick="removeItem('${item.name}')">-</button></div>`;
+    });
+    document.getElementById("cartItems").innerHTML = html;
+    document.getElementById("total").innerText = "الإجمالي: " + total + " جنيه";
+}
+
+function sendOrder(){
+    if(cart.length===0){ alert("السلة فارغة!"); return; }
+    let msg = "طلب جديد:%0A";
+    cart.forEach(item=>{ msg += item.name + " × " + item.qty + "%0A"; });
+    let total = cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+    msg += "الإجمالي: "+total+" جنيه";
+    window.open("https://wa.me/201152931680?text="+msg);
+}
+
+// دارك مود
+function toggleDark(){
+    document.body.classList.toggle('dark');
+}
+</script>
+</body>
+</html>
